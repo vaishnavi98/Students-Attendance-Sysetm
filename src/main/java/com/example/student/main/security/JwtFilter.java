@@ -30,6 +30,12 @@ public class JwtFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
+    	String path = request.getServletPath();
+    	if (path.startsWith("/auth/login")) {
+    	    filterChain.doFilter(request, response);
+    	    return;
+    	}
+    	
         String authHeader = request.getHeader("Authorization");
 
         String token = null;

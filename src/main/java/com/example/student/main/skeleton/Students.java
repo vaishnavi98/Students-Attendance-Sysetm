@@ -1,6 +1,14 @@
 package com.example.student.main.skeleton;
 
-import jakarta.persistence.*;
+import com.example.student.main.user.User;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
@@ -8,6 +16,10 @@ import jakarta.validation.constraints.NotBlank;
 @Entity
 @Table(name = "students")
 public class Students {
+	
+	@OneToOne
+	@JoinColumn(name = "user_id")
+	private User user;
 
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

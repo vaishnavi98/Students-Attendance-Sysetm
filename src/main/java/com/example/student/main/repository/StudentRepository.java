@@ -1,13 +1,18 @@
 package com.example.student.main.repository;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.example.student.main.skeleton.Students;
+import com.example.student.main.user.User;
 
 @Repository
 public interface StudentRepository extends JpaRepository<Students, Integer>{
-/*
+
+	Optional<Students> findByUser(User user);
+	/*
 	@Autowired
 	private DataSource dataSource;
 

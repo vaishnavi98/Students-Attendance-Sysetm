@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.student.main.security.AuthRequest;
+import com.example.student.main.security.AuthResponse;
 import com.example.student.main.security.JwtUtil;
 
 @RestController
@@ -25,14 +26,16 @@ public class AuthController {
 	}
 
 	@PostMapping("/login")
-	public String login(@RequestBody AuthRequest request) {
+	public AuthResponse login(@RequestBody AuthRequest request) {
 		try {
 			Authentication auth = authenticationManager.authenticate(
 					new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
 
-			return jwtUtil.generateToken(request.getUsername());
+			String token = jwtUtil.generateToken(request.getUsername());
+			String role = auth.getAuthorities().iterator().next().getAuthority();
+			return new AuthResponse(token, role);
 		} catch (AuthenticationException e) {
-			return "Invalid username or password";
+			throw new RuntimeException("Invalid username or password");
 		}
 	}
 }
