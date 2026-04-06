@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="card">
+        <h2>Add Student</h2>
+
+        <input type="text" id="name" placeholder="Name">
+        <input type="number" id="age" placeholder="Age">
+
+        <label>
+            <input type="checkbox" id="present"> Present
+        </label>
+
+        <br><br>
+        <button onclick="addStudent()">Add</button>
+        <p id="message"></p>
+    </div>
+
+    <div class="card">
+        <h2>Students</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+
+        <br>
+        <button onclick="downloadExcel()">Download Excel</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
